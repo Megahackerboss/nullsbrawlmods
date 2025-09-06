@@ -1,0 +1,106 @@
+```html
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Modów Null's Brawl</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-container">
+        <!-- EKRAN POWITALNY: Wyświetlany na początku -->
+        <div id="welcome-screen">
+            <h1>Generator Modów</h1>
+            <p>Zaimportuj istniejący projekt lub stwórz nowy, aby rozpocząć.</p>
+            <div class="button-group">
+                <button id="show-import-btn">Importuj Projekt</button>
+                <button id="show-create-new-btn">Stwórz Nowy Projekt</button>
+            </div>
+        </div>
+
+        <!-- EKRAN IMPORTU: Ukryty na początku -->
+        <div id="import-screen" class="hidden">
+            <h1>Importuj Projekt</h1>
+            <p>Wklej zawartość pliku <code>content.json</code> lub przeciągnij plik .zip.</p>
+            <textarea id="import-textarea" placeholder="Wklej tutaj zawartość pliku content.json..."></textarea>
+            <!-- Obsługa ZIP wymaga biblioteki JSZip, na razie zrobione jest tylko wklejanie JSON -->
+            <input type="file" id="import-zip-input" accept=".zip" class="hidden">
+            <div class="button-group">
+                <button id="import-json-btn">Załaduj JSON</button>
+                <button id="back-to-welcome-btn-import">Anuluj</button>
+            </div>
+        </div>
+
+        <!-- EKRAN TWORZENIA PROJEKTU: Ukryty na początku -->
+        <div id="create-new-screen" class="hidden">
+            <h1>Nowy Projekt</h1>
+            <p>Podaj podstawowe informacje o swoim modzie.</p>
+            <form id="create-project-form">
+                <input type="text" id="mod-name" placeholder="Nazwa moda" required>
+                <input type="text" id="mod-author" placeholder="Autor" required>
+                <textarea id="mod-description" placeholder="Krótki opis moda"></textarea>
+                <div class="button-group">
+                    <button type="submit">Rozpocznij</button>
+                    <button type="button" id="back-to-welcome-btn-create">Anuluj</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- GŁÓWNY EDYTOR: Ukryty na początku -->
+        <div id="editor-screen" class="hidden">
+            <header>
+                <h1 id="editor-title">Edytor Moda</h1>
+                <div class="button-group">
+                    <button id="export-json-btn">Eksportuj content.json</button>
+                    <button id="export-zip-btn">Eksportuj .zip (Wkrótce)</button>
+                </div>
+            </header>
+
+            <main class="editor-layout">
+                <aside class="sidebar">
+                    <h2>Ustawienia</h2>
+                    <div id="project-details">
+                        <label for="edit-mod-name">Nazwa:</label>
+                        <input type="text" id="edit-mod-name">
+
+                        <label for="edit-mod-author">Autor:</label>
+                        <input type="text" id="edit-mod-author">
+
+                        <label for="edit-mod-description">Opis:</label>
+                        <textarea id="edit-mod-description"></textarea>
+                        
+                        <button id="save-details-btn">Zapisz Zmiany</button>
+                    </div>
+                    <hr>
+                    <h2>Moduły</h2>
+                    <div id="module-selection">
+                        <!-- Przyciski modułów będą generowane przez JS, ale tutaj jest przykład -->
+                        <button class="module-btn" data-module="tips">
+                            <span>💡</span> Tipy
+                        </button>
+                        <button class="module-btn" data-module="brawlers">
+                            <span>🦸</span> Postacie (Brawlers)
+                        </button>
+                        <button class="module-btn" data-module="maps">
+                            <span>🗺️</span> Mapy
+                        </button>
+                        <!-- DODAJ TUTAJ KOLEJNE PRZYCISKI DO MODUŁÓW -->
+                    </div>
+                </aside>
+
+                <section id="module-editor">
+                    <!-- Tutaj będzie dynamicznie ładowana zawartość wybranego modułu -->
+                    <div class="placeholder">
+                        <h2>Wybierz moduł z listy po lewej stronie, aby rozpocząć edycję.</h2>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+```
